@@ -121,7 +121,15 @@
     /* Content sections */
     .section {
       border-top: 1px solid rgba(255, 255, 255, 0.12);
+      /* Each section fills the screen so it can be snapped to */
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
     }
+    .section > .section-inner { width: 100%; }
+    /* Contact + footer share the last screen */
+    #contact { min-height: calc(100vh - 92px); min-height: calc(100svh - 92px); }
     .section-inner,
     .footer-inner {
       max-width: 880px;
@@ -132,6 +140,9 @@
       gap: 20px;
     }
     .section-inner { padding: 96px 24px; }
+    @media (max-width: 600px) {
+      .section-inner { padding: 64px 24px; }
+    }
 
     .label {
       color: #A89C99;
@@ -250,6 +261,7 @@
     </div>
   </footer>
   <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/lenis-snap.min.js"></script>
   <script>
     (function () {
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -271,6 +283,16 @@
 
       // Heavy, inertial scrolling
       var lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 0.9, smoothWheel: true });
+
+      // Snap to each full-screen section; a section taller than the
+      // screen gets a snap point at its top and its bottom
+      if (typeof Snap !== "undefined") {
+        var snap = new Snap(lenis, { type: "mandatory", duration: 1.1, debounce: 120 });
+        document.querySelectorAll(".entry, .section").forEach(function (el) {
+          // The last screen (contact + footer) only needs its top
+          snap.addElement(el, { align: el.id === "contact" ? ["start"] : ["start", "end"] });
+        });
+      }
 
       var content = document.querySelector(".entry-content");
       var flame = document.querySelector(".flame");
