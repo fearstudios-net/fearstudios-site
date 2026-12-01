@@ -72,13 +72,12 @@
       height: clamp(140px, 28vw, 220px);
       width: auto;
       transform-origin: 50% 100%;
-      /* Slides up from behind an invisible edge (like the wordmark), then flickers */
-      animation: logo-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both, flicker 3.6s ease-in-out 1s infinite;
+      /* Fades in, then flickers */
+      animation: logo-fade 1.2s ease-out both, flicker 3.6s ease-in-out infinite;
     }
-    @keyframes logo-rise {
-      /* Moving down by X while clipping X off the bottom keeps a fixed edge at the base */
-      from { transform: translateY(100%); clip-path: inset(0 0 100% 0); }
-      to   { transform: none; clip-path: inset(0 0 0 0); }
+    @keyframes logo-fade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
     }
 
     /* Wordmark slides up from behind a mask and tightens */
