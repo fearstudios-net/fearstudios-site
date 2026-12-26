@@ -215,10 +215,16 @@
     /* Footer */
     .site-footer { border-top: 1px solid rgba(255, 255, 255, 0.12); }
     .footer-inner {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
       padding: 28px 24px 40px;
       color: #A89C99;
-      font-size: 0.875rem;
+      font-size: clamp(0.7rem, 3.4vw, 0.875rem);
     }
+    .footer-inner a { color: inherit; transition: color 0.15s ease; }
+    .footer-inner a:hover { color: #FF5A5A; }
   </style>
 </head>
 <body>
